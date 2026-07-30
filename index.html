@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡A Debatir! 🎤 Aprende a debatir - Grado Quinto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#170B33;
+    --bg-panel:#241454;
+    --bg-panel-2:#2E1B66;
+    --a-favor:#FF5D8F;
+    --a-favor-dark:#C93E6C;
+    --en-contra:#34E4C1;
+    --en-contra-dark:#1FAE93;
+    --yellow:#FFD23F;
+    --text-light:#F5F1FF;
+    --text-muted:#C7BBEF;
+    --radius:22px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(255,93,143,0.20), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(52,228,193,0.18), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,210,63,0.10), transparent 45%),
+      var(--bg-deep);
+    color:var(--text-light);
+    font-family:'Nunito', sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    margin:0;
+  }
+
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(23,11,51,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:1.15rem;}
+  .brand-badge{
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(135deg, var(--a-favor), var(--en-contra));
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+  .nav-links{display:flex; gap:4px; flex-wrap:wrap;}
+  .nav-links a{
+    text-decoration:none; font-weight:700; font-size:0.85rem;
+    color:var(--text-muted); padding:8px 12px; border-radius:999px;
+    transition:.2s;
+  }
+  .nav-links a:hover{background:rgba(255,255,255,0.08); color:var(--text-light);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 40px; position:relative;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,210,63,0.15); color:var(--yellow);
+    border:1px solid rgba(255,210,63,0.4);
+    padding:6px 16px; border-radius:999px; font-weight:800; font-size:0.8rem;
+    letter-spacing:0.03em; text-transform:uppercase;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4rem);
+    line-height:1.05;
+    margin:18px 0 14px;
+  }
+  .hero h1 span.hl-a{color:var(--a-favor);}
+  .hero h1 span.hl-b{color:var(--en-contra);}
+  .hero p.lead{
+    max-width:560px; font-size:1.15rem; color:var(--text-muted); line-height:1.6;
+  }
+  .cta-row{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Fredoka', sans-serif; font-weight:600; font-size:1rem;
+    padding:14px 26px; border-radius:999px; border:none; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.96);}
+  .btn-primary{
+    background:var(--yellow); color:#3A2600;
+    box-shadow:0 8px 0 #C79A0F, 0 8px 20px rgba(255,210,63,0.3);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-outline{
+    background:transparent; border:2px solid rgba(255,255,255,0.3); color:var(--text-light);
+  }
+  .btn-outline:hover{border-color:var(--en-contra); color:var(--en-contra);}
+
+  /* ---------- STAGE (signature element) ---------- */
+  .stage{
+    margin-top:52px;
+    position:relative;
+    height:230px;
+    display:flex; align-items:flex-end; justify-content:center;
+    gap:0;
+  }
+  .stage-floor{
+    position:absolute; bottom:0; left:0; right:0; height:14px;
+    background:linear-gradient(90deg, var(--a-favor-dark), var(--yellow), var(--en-contra-dark));
+    border-radius:999px; opacity:0.5;
+    box-shadow:0 0 40px rgba(255,210,63,0.3);
+  }
+  .podium{
+    width:130px; height:150px; border-radius:16px 16px 8px 8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    padding-top:14px; position:relative; z-index:2;
+  }
+  .podium.a{background:linear-gradient(160deg, var(--a-favor), var(--a-favor-dark)); margin-right:60px;}
+  .podium.b{background:linear-gradient(160deg, var(--en-contra), var(--en-contra-dark)); margin-left:60px;}
+  .podium-face{font-size:2.6rem;}
+  .podium-label{font-family:'Fredoka'; font-weight:600; margin-top:6px; font-size:0.9rem;}
+  .bubble{
+    position:absolute; top:-46px; background:var(--text-light); color:#241454;
+    padding:8px 14px; border-radius:14px; font-weight:800; font-size:0.85rem;
+    animation:float 3s ease-in-out infinite;
+    white-space:nowrap;
+  }
+  .podium.a .bubble{left:50%; transform:translateX(-50%); animation-delay:0s;}
+  .podium.b .bubble{left:50%; transform:translateX(-50%); animation-delay:1.5s;}
+  .bubble::after{
+    content:''; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+    border:6px solid transparent; border-top-color:var(--text-light);
+  }
+  @keyframes float{
+    0%,100%{transform:translateX(-50%) translateY(0);}
+    50%{transform:translateX(-50%) translateY(-8px);}
+  }
+  .vs-badge{
+    position:absolute; left:50%; top:38%; transform:translate(-50%,-50%);
+    width:64px; height:64px; border-radius:50%;
+    background:var(--bg-panel); border:3px solid var(--yellow);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fredoka'; font-weight:700; color:var(--yellow); font-size:1rem;
+    z-index:3;
+    box-shadow:0 0 24px rgba(255,210,63,0.4);
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:70px 0;}
+  .section-head{max-width:640px; margin-bottom:36px;}
+  .section-tag{
+    color:var(--yellow); font-weight:800; font-size:0.8rem; letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .section-head h2{font-size:clamp(1.8rem, 4vw, 2.6rem); margin-top:8px;}
+  .section-head p{color:var(--text-muted); font-size:1.05rem; margin-top:12px; line-height:1.6;}
+
+  /* ---------- QUE ES ---------- */
+  .explain-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:28px; align-items:center;}
+  .explain-card{
+    background:var(--bg-panel); border-radius:var(--radius); padding:32px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .explain-card p{color:var(--text-muted); line-height:1.7; font-size:1.05rem;}
+  .explain-card p strong{color:var(--text-light);}
+  .fact-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
+  .fact-list li{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--bg-panel-2); padding:16px; border-radius:16px;
+    border-left:4px solid var(--en-contra);
+  }
+  .fact-list .ico{font-size:1.4rem;}
+
+  /* ---------- ROLES (flip cards) ---------- */
+  .roles-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:22px;
+  }
+  .flip-card{perspective:1200px; height:220px; cursor:pointer;}
+  .flip-inner{
+    position:relative; width:100%; height:100%; transition:transform .6s;
+    transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-front, .flip-back{
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:var(--radius); padding:22px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center;
+  }
+  .flip-front{background:var(--bg-panel-2); border:1px solid rgba(255,255,255,0.08);}
+  .flip-front .role-ico{font-size:2.4rem; margin-bottom:10px;}
+  .flip-front .role-name{font-family:'Fredoka'; font-weight:600; font-size:1.1rem;}
+  .flip-front .tap-hint{margin-top:10px; font-size:0.75rem; color:var(--text-muted);}
+  .flip-back{
+    background:linear-gradient(160deg, var(--bg-panel), #1B0F42);
+    transform:rotateY(180deg); border:1px solid rgba(255,210,63,0.3);
+  }
+  .flip-back p{font-size:0.9rem; color:var(--text-muted); line-height:1.5;}
+
+  /* ---------- ESTRUCTURA (sequence) ---------- */
+  .steps{display:flex; flex-direction:column; gap:18px;}
+  .step{
+    display:grid; grid-template-columns:70px 1fr; gap:20px; align-items:flex-start;
+    background:var(--bg-panel); border-radius:var(--radius); padding:22px 24px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .step-num{
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fredoka'; font-weight:700; font-size:1.4rem;
+    color:#1B0F42;
+  }
+  .step:nth-child(1) .step-num{background:var(--a-favor);}
+  .step:nth-child(2) .step-num{background:var(--yellow);}
+  .step:nth-child(3) .step-num{background:var(--en-contra);}
+  .step:nth-child(4) .step-num{background:#B79CFF;}
+  .step h3{font-size:1.15rem; margin-bottom:6px;}
+  .step p{margin:0; color:var(--text-muted); line-height:1.6;}
+  .step .example{
+    margin-top:10px; background:rgba(255,255,255,0.05); border-radius:12px;
+    padding:10px 14px; font-size:0.9rem; font-style:italic; color:var(--text-light);
+  }
+
+  /* ---------- REGLAS ---------- */
+  .rules-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;}
+  .rule-card{
+    background:var(--bg-panel-2); border-radius:18px; padding:22px;
+    border-top:4px solid var(--yellow);
+  }
+  .rule-card .ico{font-size:1.8rem;}
+  .rule-card h3{font-size:1.05rem; margin:10px 0 6px;}
+  .rule-card p{color:var(--text-muted); font-size:0.92rem; line-height:1.5; margin:0;}
+
+  /* ---------- GENERADOR DE TEMAS ---------- */
+  .generator{
+    background:linear-gradient(135deg, var(--bg-panel-2), var(--bg-panel));
+    border-radius:var(--radius); padding:40px; text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .topic-box{
+    min-height:90px; display:flex; align-items:center; justify-content:center;
+    font-family:'Fredoka'; font-size:1.4rem; font-weight:500; margin:22px auto;
+    max-width:560px; padding:18px 24px; border-radius:18px;
+    background:var(--bg-deep); border:2px dashed rgba(255,210,63,0.5);
+    transition:opacity .2s;
+  }
+  .topic-box.fade{opacity:0;}
+  .sides-tag{display:flex; gap:14px; justify-content:center; margin-top:6px; flex-wrap:wrap;}
+  .side-pill{
+    padding:6px 16px; border-radius:999px; font-weight:700; font-size:0.85rem;
+  }
+  .side-pill.a{background:rgba(255,93,143,0.2); color:var(--a-favor);}
+  .side-pill.b{background:rgba(52,228,193,0.2); color:var(--en-contra);}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-card{
+    background:var(--bg-panel); border-radius:var(--radius); padding:34px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .quiz-progress{
+    display:flex; gap:6px; margin-bottom:20px;
+  }
+  .quiz-progress span{
+    flex:1; height:6px; border-radius:999px; background:rgba(255,255,255,0.12);
+  }
+  .quiz-progress span.done{background:var(--en-contra);}
+  .quiz-progress span.current{background:var(--yellow);}
+  .quiz-question{font-family:'Fredoka'; font-size:1.25rem; margin-bottom:20px;}
+  .quiz-options{display:flex; flex-direction:column; gap:12px;}
+  .quiz-option{
+    text-align:left; padding:14px 18px; border-radius:14px; border:2px solid rgba(255,255,255,0.12);
+    background:var(--bg-panel-2); color:var(--text-light); font-family:'Nunito'; font-size:0.98rem;
+    cursor:pointer; transition:.15s;
+  }
+  .quiz-option:hover{border-color:var(--yellow);}
+  .quiz-option.correct{border-color:var(--en-contra); background:rgba(52,228,193,0.18);}
+  .quiz-option.wrong{border-color:var(--a-favor); background:rgba(255,93,143,0.18);}
+  .quiz-option[disabled]{cursor:default;}
+  .quiz-feedback{margin-top:16px; font-weight:700; min-height:24px;}
+  .quiz-result{text-align:center;}
+  .quiz-result .big-score{font-family:'Fredoka'; font-size:3rem; color:var(--yellow);}
+  .quiz-next{margin-top:20px; text-align:right;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:50px 0 70px; text-align:center; color:var(--text-muted);
+    border-top:1px solid rgba(255,255,255,0.08); margin-top:20px;
+  }
+  footer .foot-title{font-family:'Fredoka'; color:var(--text-light); font-size:1.3rem; margin-bottom:10px;}
+
+  @media (max-width:760px){
+    .explain-grid{grid-template-columns:1fr;}
+    .step{grid-template-columns:56px 1fr;}
+    .stage{height:210px;}
+    .podium{width:100px; height:120px;}
+    .podium.a{margin-right:36px;} .podium.b{margin-left:36px;}
+    .nav-links{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-badge">🎤</div>
+      <strong>A Debatir</strong>
+    </div>
+    <div class="nav-links">
+      <a href="#que-es">¿Qué es?</a>
+      <a href="#roles">Roles</a>
+      <a href="#estructura">Argumentos</a>
+      <a href="#reglas">Reglas</a>
+      <a href="#temas">Temas</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <span class="eyebrow">⭐ Grado quinto · Competencias comunicativas</span>
+  <h1>Aprende a <span class="hl-a">defender</span> tus ideas y a <span class="hl-b">escuchar</span> las de otros</h1>
+  <p class="lead">Un debate no es una pelea: es una conversación con reglas donde dos equipos comparten sus mejores razones sobre un mismo tema. ¡Descubre cómo funciona y prepárate para tu primer debate!</p>
+  <div class="cta-row">
+    <button class="btn btn-primary" onclick="document.getElementById('que-es').scrollIntoView()">Empezar a aprender</button>
+    <button class="btn btn-outline" onclick="document.getElementById('quiz').scrollIntoView()">Ir directo al quiz</button>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="stage-floor"></div>
+    <div class="podium a">
+      <div class="bubble">¡A favor! 👍</div>
+      <div class="podium-face">🙋‍♀️</div>
+      <div class="podium-label">Equipo A</div>
+    </div>
+    <div class="vs-badge">VS</div>
+    <div class="podium b">
+      <div class="bubble">¡En contra! ✋</div>
+      <div class="podium-face">🙋‍♂️</div>
+      <div class="podium-label">Equipo B</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- QUE ES -->
+  <section id="que-es">
+    <div class="section-head">
+      <span class="section-tag">Lo esencial</span>
+      <h2>¿Qué es un debate?</h2>
+      <p>Es una forma organizada de hablar sobre un tema en la que dos posturas diferentes exponen sus argumentos, uno a la vez, siguiendo turnos y reglas de respeto.</p>
+    </div>
+    <div class="explain-grid">
+      <div class="explain-card">
+        <p>En un debate, todos los participantes tienen algo en común: quieren <strong>convencer con buenas razones</strong>, no con gritos. Un buen debatiente escucha con atención, piensa antes de hablar y respeta su turno.</p>
+        <p style="margin-top:14px;">Lo más importante no es "ganar", sino <strong>aprender a pensar mejor</strong> y a entender puntos de vista distintos al propio.</p>
+      </div>
+      <ul class="fact-list">
+        <li><span class="ico">🗣️</span><div><strong>Se habla por turnos.</strong> Nadie interrumpe mientras otro expone su idea.</div></li>
+        <li><span class="ico">🧠</span><div><strong>Se usan argumentos.</strong> Razones apoyadas en datos, ejemplos o experiencias.</div></li>
+        <li><span class="ico">🤝</span><div><strong>Se respeta al otro equipo.</strong> Se puede estar en desacuerdo sin faltar al respeto.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles">
+    <div class="section-head">
+      <span class="section-tag">¿Quién participa?</span>
+      <h2>Los roles en un debate</h2>
+      <p>Toca cada tarjeta para descubrir qué hace cada persona dentro del debate.</p>
+    </div>
+    <div class="roles-grid" id="rolesGrid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="role-ico">🧑‍⚖️</div>
+            <div class="role-name">Moderador</div>
+            <div class="tap-hint">Toca para ver más</div>
+          </div>
+          <div class="flip-back">
+            <p>Dirige el debate, reparte los turnos, controla el tiempo y se asegura de que todos se traten con respeto.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="role-ico">👍</div>
+            <div class="role-name">Equipo a favor</div>
+            <div class="tap-hint">Toca para ver más</div>
+          </div>
+          <div class="flip-back">
+            <p>Defiende el tema con argumentos y ejemplos que apoyen la idea que se está debatiendo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="role-ico">✋</div>
+            <div class="role-name">Equipo en contra</div>
+            <div class="tap-hint">Toca para ver más</div>
+          </div>
+          <div class="flip-back">
+            <p>Presenta razones que muestran por qué no está de acuerdo con el tema que se debate.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="role-ico">👀</div>
+            <div class="role-name">Público / Jurado</div>
+            <div class="tap-hint">Toca para ver más</div>
+          </div>
+          <div class="flip-back">
+            <p>Escucha con atención ambos lados y, al final, puede opinar sobre qué argumentos fueron más convincentes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRUCTURA -->
+  <section id="estructura">
+    <div class="section-head">
+      <span class="section-tag">Paso a paso</span>
+      <h2>Arma un buen argumento</h2>
+      <p>Un argumento sólido sigue este orden. ¡Míralo con un ejemplo sobre "las tareas los fines de semana"!</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Tesis (tu idea principal)</h3>
+          <p>Es la opinión que vas a defender, dicha en una sola frase clara.</p>
+          <div class="example">"Los estudiantes no deberían tener tareas los fines de semana."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Razón</h3>
+          <p>Explica por qué piensas eso.</p>
+          <div class="example">"Porque los fines de semana son el tiempo para descansar y estar con la familia."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Evidencia o ejemplo</h3>
+          <p>Un dato, un ejemplo real o una experiencia que respalde tu razón.</p>
+          <div class="example">"Cuando descansamos, llegamos más concentrados el lunes a estudiar."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Conclusión</h3>
+          <p>Cierra repitiendo tu idea con más fuerza.</p>
+          <div class="example">"Por eso, el descanso del fin de semana es tan importante como las tareas."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGLAS -->
+  <section id="reglas">
+    <div class="section-head">
+      <span class="section-tag">Buenas costumbres</span>
+      <h2>Reglas de oro para debatir</h2>
+      <p>Un buen debatiente se nota tanto en lo que dice como en cómo trata a los demás.</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card"><div class="ico">👂</div><h3>Escucha activa</h3><p>Presta atención a lo que dice el otro equipo antes de responder.</p></div>
+      <div class="rule-card"><div class="ico">✋</div><h3>Respeta los turnos</h3><p>Habla solo cuando el moderador te lo indique.</p></div>
+      <div class="rule-card"><div class="ico">📚</div><h3>Usa datos reales</h3><p>Apoya tus ideas en ejemplos y hechos, no solo en gustos.</p></div>
+      <div class="rule-card"><div class="ico">💬</div><h3>Habla con calma</h3><p>Un tono tranquilo convence más que uno alterado.</p></div>
+      <div class="rule-card"><div class="ico">🙌</div><h3>Discute ideas, no personas</h3><p>Se rebate el argumento, nunca se ataca a quien lo dice.</p></div>
+      <div class="rule-card"><div class="ico">🔄</div><h3>Acepta cambiar de opinión</h3><p>Si el otro equipo tiene una razón muy buena, está bien reconocerlo.</p></div>
+    </div>
+  </section>
+
+  <!-- GENERADOR DE TEMAS -->
+  <section id="temas">
+    <div class="section-head">
+      <span class="section-tag">A practicar</span>
+      <h2>Generador de temas de debate</h2>
+      <p>Presiona el botón, forma equipos y practica con un tema divertido para tu salón.</p>
+    </div>
+    <div class="generator">
+      <div class="topic-box" id="topicBox">Presiona el botón para ver un tema 👇</div>
+      <div class="sides-tag">
+        <span class="side-pill a">Equipo A defiende el "sí"</span>
+        <span class="side-pill b">Equipo B defiende el "no"</span>
+      </div>
+      <div style="margin-top:24px;">
+        <button class="btn btn-primary" onclick="nuevoTema()">🎲 Dame un tema</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="section-head">
+      <span class="section-tag">Ponte a prueba</span>
+      <h2>Quiz relámpago</h2>
+      <p>Responde estas 5 preguntas y descubre qué tanto aprendiste sobre el debate.</p>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-title">¡Ahora es tu turno de debatir! 🎤</div>
+    <p>Elige un tema, forma tus equipos y recuerda: se debate con argumentos, no con gritos.</p>
+  </div>
+</footer>
+
+<script>
+  // ---- Flip cards ----
+  document.querySelectorAll('.flip-card').forEach(card=>{
+    card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+  });
+
+  // ---- Generador de temas ----
+  const temas = [
+    "¿Deberían las mascotas ir a la escuela con nosotros?",
+    "¿Es mejor leer libros de papel o libros digitales?",
+    "¿Deberían los niños tener el mismo tiempo de recreo que de clase?",
+    "¿Es mejor ver televisión o jugar afuera en el tiempo libre?",
+    "¿Deberían las escuelas usar uniforme?",
+    "¿Es mejor estudiar en grupo o estudiar solo?",
+    "¿Deberían los estudiantes calificar a sus propios profesores?",
+    "¿Es mejor celebrar el cumpleaños en casa o en un lugar especial?",
+    "¿Deberían los celulares estar permitidos en el aula?",
+    "¿Es mejor un salón con muchos estudiantes o con pocos?",
+    "¿Deberían existir las tareas para la casa?",
+    "¿Es mejor vivir en el campo o en la ciudad?"
+  ];
+  let ultimoTema = -1;
+  const topicBox = document.getElementById('topicBox');
+  function nuevoTema(){
+    let idx;
+    do{ idx = Math.floor(Math.random()*temas.length); } while(idx === ultimoTema && temas.length>1);
+    ultimoTema = idx;
+    topicBox.classList.add('fade');
+    setTimeout(()=>{
+      topicBox.textContent = temas[idx];
+      topicBox.classList.remove('fade');
+    }, 180);
+  }
+
+  // ---- Quiz ----
+  const preguntas = [
+    {
+      q: "¿Cuál es el objetivo principal de un debate?",
+      o: ["Gritar más fuerte que el otro equipo", "Compartir argumentos y aprender a pensar mejor", "Terminar rápido la clase", "Repetir lo que dice el profesor"],
+      correcta: 1,
+      exp: "¡Exacto! El debate busca compartir buenas razones y aprender, no solo 'ganar'."
+    },
+    {
+      q: "¿Quién dirige el debate y reparte los turnos?",
+      o: ["El equipo a favor", "El público", "El moderador", "El equipo en contra"],
+      correcta: 2,
+      exp: "Correcto, el moderador organiza los turnos y cuida el respeto entre equipos."
+    },
+    {
+      q: "¿Qué parte de un argumento va primero?",
+      o: ["La conclusión", "La tesis", "La evidencia", "El saludo final"],
+      correcta: 1,
+      exp: "Así es, primero se presenta la tesis: la idea principal que vas a defender."
+    },
+    {
+      q: "Si el otro equipo interrumpe mientras hablas, ¿qué regla no está cumpliendo?",
+      o: ["Usar datos reales", "Respetar los turnos", "Hablar con calma", "Discutir ideas, no personas"],
+      correcta: 1,
+      exp: "Correcto, interrumpir rompe la regla de respetar el turno de palabra."
+    },
+    {
+      q: "¿Cuál de estas frases es un buen ejemplo de evidencia?",
+      o: ["'Porque a mí me parece feo'", "'Porque sí, y ya'", "'Un estudio mostró que dormir bien mejora la concentración'", "'Porque todos mis amigos opinan igual'"],
+      correcta: 2,
+      exp: "¡Sí! Un dato o estudio real es una evidencia mucho más sólida que una opinión sin apoyo."
+    }
+  ];
+
+  let actual = 0;
+  let puntaje = 0;
+  const quizBody = document.getElementById('quizBody');
+  const quizProgress = document.getElementById('quizProgress');
+
+  function renderProgress(){
+    quizProgress.innerHTML = '';
+    preguntas.forEach((_,i)=>{
+      const s = document.createElement('span');
+      if(i < actual) s.classList.add('done');
+      else if(i === actual) s.classList.add('current');
+      quizProgress.appendChild(s);
+    });
+  }
+
+  function renderPregunta(){
+    renderProgress();
+    const p = preguntas[actual];
+    quizBody.innerHTML = `
+      <div class="quiz-question">${actual+1}. ${p.q}</div>
+      <div class="quiz-options">
+        ${p.o.map((op,i)=>`<button class="quiz-option" data-i="${i}">${op}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="feedback"></div>
+      <div class="quiz-next" id="nextWrap"></div>
+    `;
+    quizBody.querySelectorAll('.quiz-option').forEach(btn=>{
+      btn.addEventListener('click', ()=>seleccionar(parseInt(btn.dataset.i)));
+    });
+  }
+
+  function seleccionar(i){
+    const p = preguntas[actual];
+    const opciones = quizBody.querySelectorAll('.quiz-option');
+    opciones.forEach(o=> o.disabled = true);
+    if(i === p.correcta){
+      opciones[i].classList.add('correct');
+      puntaje++;
+      document.getElementById('feedback').textContent = "✅ " + p.exp;
+      document.getElementById('feedback').style.color = 'var(--en-contra)';
+    } else {
+      opciones[i].classList.add('wrong');
+      opciones[p.correcta].classList.add('correct');
+      document.getElementById('feedback').textContent = "❌ " + p.exp;
+      document.getElementById('feedback').style.color = 'var(--a-favor)';
+    }
+    const nextWrap = document.getElementById('nextWrap');
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.textContent = (actual === preguntas.length-1) ? 'Ver mi resultado' : 'Siguiente pregunta →';
+    btn.onclick = siguiente;
+    nextWrap.appendChild(btn);
+  }
+
+  function siguiente(){
+    actual++;
+    if(actual < preguntas.length){
+      renderPregunta();
+    } else {
+      mostrarResultado();
+    }
+  }
+
+  function mostrarResultado(){
+    quizProgress.querySelectorAll('span').forEach(s=>{s.classList.remove('current'); s.classList.add('done');});
+    let mensaje;
+    if(puntaje === preguntas.length) mensaje = "¡Increíble! Ya dominas las bases del debate. 🏆";
+    else if(puntaje >= preguntas.length - 1) mensaje = "¡Muy bien! Estás casi listo para tu primer debate. 🎉";
+    else if(puntaje >= preguntas.length/2) mensaje = "Vas bien, repasa un poco y quedará perfecto. 💪";
+    else mensaje = "Vuelve a leer las secciones de arriba y vuelve a intentarlo. 📚";
+
+    quizBody.innerHTML = `
+      <div class="quiz-result">
+        <div class="big-score">${puntaje}/${preguntas.length}</div>
+        <p style="color:var(--text-muted); font-size:1.05rem; margin-top:8px;">${mensaje}</p>
+        <button class="btn btn-outline" style="margin-top:20px;" onclick="reiniciarQuiz()">Volver a intentar</button>
+      </div>
+    `;
+  }
+
+  function reiniciarQuiz(){
+    actual = 0;
+    puntaje = 0;
+    renderPregunta();
+  }
+
+  renderPregunta();
+</script>
+
+</body>
+</html>
